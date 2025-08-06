@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mi | Verify Code</title>
+  <link rel="stylesheet" href="../styles/login.css" />
+  <link rel="shortcut icon" href="../assets/logo/Mi_system.jpeg" type="image/x-icon" />
+  <style>
+    .form-message {
+      margin-bottom: 1rem;
+      color: red;
+      font-weight: bold;
+    }
+    .resend-link {
+      margin-top: 0.5rem;
+      display: block;
+      cursor: pointer;
+      color: #007bff;
+      text-decoration: underline;
+    }
+    .success-message {
+      color: green;
+    }
+  </style>
+</head>
+<body>
+  <div class="particles" id="particles"></div>
+
+  <div class="login-container">
+    <div class="logo-container">
+      <img src="../assets/logo/Mi_system.jpeg" alt="Mi System Logo" class="logo" />
+      <h1>Enter Reset Code</h1>
+      <p class="tagline">Check your phone for the 6-digit code</p>
+    </div>
+
+    <form id="codeForm" class="login-form">
+      <div id="form-message" class="form-message"></div>
+
+      <div class="form-group">
+        <i class="fas fa-key"></i>
+        <input
+          type="text"
+          id="code"
+          name="code"
+          placeholder="6-digit code"
+          maxlength="6"
+          required
+          pattern="\d{6}"
+        />
+      </div>
+
+      <button type="submit" class="login-btn">Verify</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('codeForm');
+    const messageDiv = document.getElementById('form-message');
+
+    form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const code = form.code.value.trim();
+
+  const res = await fetch('/api/verify-reset-code', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code })
+  });
+
+  const data = await res.json();
+
+  if (data.success) {
+    sessionStorage.setItem('otp_code', code); // <-- Store OTP
+    window.location.href = '/reset-password.html';
+  } else {
+    messageDiv.innerHTML = `❌ Incorrect OTP. <a href="/forgot-password" class="resend-link">Click here to resend code</a>`;
+    messageDiv.classList.remove('success-message');
+    messageDiv.classList.add('form-message');
+  }
+});
+
+  </script>
+</body>
+</html>

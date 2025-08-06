@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi | Register</title>
+    <link rel="stylesheet" href="../styles/register.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="../assets/logo/Mi_system.jpeg" type="image/x-icon">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="register-container">
+        <div class="logo-container">
+            <img src="../assets/logo/Mi_system.jpeg" alt="Mi System Logo" class="logo">
+            <h1>Create Account</h1>
+            <p class="tagline">Join Mi System today</p>
+        </div>
+        
+        <form class="register-form" id="registerForm" enctype="multipart/form-data">
+            <!-- Error message container at the top -->
+            <div id="form-message" class="form-message"></div>
+            
+            <div class="login-prompt">
+                Already have an account? <a href="/login" class="login-link">Login Here</a>
+            </div>
+            
+            <div class="form-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="name" name="name" placeholder="Full Name" required>
+            </div>
+            
+            <div class="form-group">
+                <i class="fas fa-phone-alt"></i>
+                <input type="tel" id="phone" name="phone" placeholder="Phone Number 078/079" required>
+            </div>
+            
+            <div class="form-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="email" name="email" placeholder="Email Address" required>
+            </div>
+            
+            
+            <div class="form-group">
+                <i class="fas fa-id-card"></i>
+                <input type="text" id="id_number" name="id_number" placeholder="National ID Number" required>
+            </div>
+            
+            <div class="form-group">
+                <i class="fas fa-id-badge"></i>
+                <input type="text" id="reg_number" name="reg_number" placeholder="Registration Number" required>
+            </div>
+            
+            <div class="form-group">
+                <i class="fas fa-university"></i>
+                <select id="college" name="college" required>
+                    <option value="">Select College</option>
+                    <option value="College of Education">College of Education</option>
+                    <option value="College of Science and Technology">College of Science and Technology</option>
+                    <option value="College of Medicine and Health Sciences">College of Medicine and Health Sciences</option>
+                    <option value="College of Business and Economics">College of Business and Economics</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <i class="fas fa-graduation-cap"></i>
+                <select id="faculty" name="faculty" required>
+                    <option value="">Select Faculty</option>
+                    <option value="Faculty of Education">Faculty of Education</option>
+                    <option value="Faculty of Arts">Faculty of Arts</option>
+                    <option value="Faculty of Science">Faculty of Science</option>
+                    <option value="Faculty of Engineering">Faculty of Engineering</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" name="password" placeholder="Password" required>
+            </div>
+            
+            <div class="form-group file-upload">
+                <label for="profile_image">
+                    <i class="fas fa-camera"></i> Profile Image (Max 2MB)
+                </label>
+                <input type="file" id="profile_image" name="profile_image" accept="image/*">
+                <div id="image-preview"></div>
+            </div>
+            
+            <button type="submit" class="register-btn">
+                <i class="fas fa-user-plus"></i> Create Account
+            </button>
+        </form>
+    </div>
+
+    <footer>developed by <b>WARLOCK TEC</b></footer>
+
+    <script src="../scripts/register.js"></script>
+</body>
+</html>

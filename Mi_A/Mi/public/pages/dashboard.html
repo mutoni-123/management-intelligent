@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi | Home</title>
+    <meta name="description" content="Management Intelligent Dashboard">
+    <meta name="theme-color" content="#903ae0">
+    <link rel="stylesheet" href="../styles/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="../assets/logo/Mi_system.jpeg" type="image/x-icon">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="logo-container">
+                <img src="../assets/logo/Mi_system.jpeg" alt="Mi System Logo" class="logo" loading="lazy">
+                <h1>Management Intelligent</h1>
+            </div>
+            <nav class="user-nav">
+                <span id="user-phone"></span>
+                <button id="logout-btn" class="logout-btn" aria-label="Logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </nav>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="user-card">
+                <div class="user-info">
+                    <h2>Welcome, <span id="user-name"></span></h2>
+                    <div class="balance-display">
+                        <img src="../assets/money/money.jpeg" alt="RWF" loading="lazy">
+                        <div>
+                            <span>Your Balance:</span>
+                            <span id="user-balance">0</span> RWF
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <a href="#" class="action-btn" aria-label="Deposit money">
+                    <b>RWF</b>
+                    <span>Deposit</span>
+                </a>
+                <a href="/withdraw" class="action-btn" aria-label="Withdraw money">
+                    <b>RWF</b>
+                    <span>Withdraw</span>
+                </a>
+            </div>
+
+            <!-- Recent Deposits Section -->
+            <div class="transactions-section">
+                <h3>Recent Deposits</h3>
+                <div id="recent-deposits" class="transactions-list">
+                    <!-- Deposits will be loaded here -->
+                </div>
+            </div>
+        </main>
+
+        <footer>developed by <b style="color: #903ae0;">WARLOCK TEC</b></footer>
+    </div>
+
+   <!-- Update the deposit form in your dashboard.html -->
+<div class="deposit-form">
+    <div class="deposit-container">
+        <div class="deposit-image">
+            <img src="../../assets/money/download.jpeg" alt="Mobile Money Deposit">
+        </div>
+        <div class="deposit-content">
+            <h2>Deposit Funds</h2>
+            <form id="deposit-form">
+                <div class="form-group">
+                    <label for="deposit-phone">Mobile Money Number</label>
+                    <input type="tel" id="deposit-phone" placeholder="Enter your MTN number" 
+                           pattern="07[0-9]{8}" required readonly>
+                    <small class="form-hint">Format: 07xxxxxxxx</small>
+                </div>
+                <div class="form-group">
+                    <label for="deposit-amount">Amount (RWF)</label>
+                    <input type="number" id="deposit-amount" placeholder="Enter amount" 
+                           min="100" step="100" required>
+                    <small class="form-hint">Minimum: 100 RWF</small>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-check-circle"></i> Confirm Deposit
+                </button>
+            </form>
+        </div>
+        <button class="back-btn" aria-label="Close deposit form">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+</div>
+
+    <script src="../scripts/dashboard.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const res = await fetch('/api/check-auth', { credentials: 'include' });
+                const data = await res.json();
+
+                if (!data.success) {
+                    window.location.href = '/login';
+                    return;
+                }
+
+                const user = data.user;
+                window.userData = user;
+
+                // Show user name and balance
+                document.getElementById('user-name').textContent = user.name;
+                document.getElementById('user-phone').textContent = user.phone;
+                document.getElementById('user-balance').textContent = 
+                    new Intl.NumberFormat('en-US').format(user.balance) + ' RWF';
+
+                // Set deposit phone field with 07 format
+                const phoneInput = document.getElementById('deposit-phone');
+                if (phoneInput) {
+                    const formattedPhone = user.phone.startsWith('+250') ? 
+                        '0' + user.phone.slice(4) : 
+                        user.phone.startsWith('250') ? 
+                        '0' + user.phone.slice(3) : 
+                        user.phone;
+                    phoneInput.value = formattedPhone;
+                }
+
+                // Load recent deposits
+                await loadRecentDeposits(user.id);
+            } catch (error) {
+                console.error('Error loading user session:', error);
+                window.location.href = '/login';
+            }
+        });
+
+        async function loadRecentDeposits(userId) {
+            try {
+                const response = await fetch(`/api/recent-deposits?user_id=${userId}`);
+                const deposits = await response.json();
+                
+                const depositsContainer = document.getElementById('recent-deposits');
+                depositsContainer.innerHTML = '';
+                
+                if (deposits.length === 0) {
+                    depositsContainer.innerHTML = '<p>No recent deposits found</p>';
+                    return;
+                }
+                
+                deposits.forEach(deposit => {
+                    const depositElement = document.createElement('div');
+                    depositElement.className = 'transaction-item';
+                    depositElement.innerHTML = `
+                        <div class="transaction-info">
+                            <span class="amount">${new Intl.NumberFormat('en-US').format(deposit.amount)} RWF</span>
+                            <span class="date">${new Date(deposit.created_at).toLocaleString()}</span>
+                        </div>
+                        <div class="transaction-status ${deposit.status}">
+                            ${deposit.status}
+                        </div>
+                    `;
+                    depositsContainer.appendChild(depositElement);
+                });
+            } catch (error) {
+                console.error('Error loading deposits:', error);
+            }
+        }
+    </script>
+</body>
+</html>

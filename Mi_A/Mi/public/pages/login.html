@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mi | Login</title>
+    <link rel="stylesheet" href="../styles/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="shortcut icon" href="../assets/logo/Mi_system.jpeg" type="image/x-icon">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="login-container">
+        <div class="logo-container">
+            <img src="../assets/logo/Mi_system.jpeg" alt="Mi System Logo" class="logo">
+            <h1>Management Intelligent</h1>
+            <p class="tagline">Secure Rwandan Francs (RWF) Management Account</p>
+        </div>
+
+        <form class="login-form" id="loginForm">
+            <!-- Message container at top -->
+            <div id="form-message" class="form-message"></div>
+            
+            <div class="form-group">
+                <i class="fas fa-phone-alt"></i>
+                <input type="tel" id="phone" name="phone" placeholder="Phone Number 078/079" 
+                     required>
+            </div>
+            
+            <div class="form-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" name="password" placeholder="Password" required>
+            </div>
+            
+            <button type="submit" class="login-btn">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+            
+            <div class="links">
+                <a href="/forgot-password">Forgot Password?</a>
+              
+
+
+                <a href="/register">Create Account</a>
+            </div>
+        </form>
+    </div>
+
+    <footer>developed by <b>WARLOCK TEC</b></footer>
+
+    <script src="../scripts/login.js"></script>
+</body>
+</html>

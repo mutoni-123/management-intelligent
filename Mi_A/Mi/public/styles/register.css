@@ -1,0 +1,453 @@
+/* Base Styles */
+:root {
+    --primary-color: #903ae0;
+    --secondary-color: #6a2bad;
+    --accent-color: #ffd700;
+    --dark-color: #121212;
+    --light-color: #f5f5f5;
+    --success-color: #4caf50;
+    --error-color: #ff6b6b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--dark-color);
+    color: var(--light-color);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Particles Background */
+.particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.particle {
+    position: absolute;
+    background: rgba(144, 58, 224, 0.2);
+    border-radius: 50%;
+    animation: float 15s infinite linear;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; }
+}
+
+/* Register Container */
+.register-container {
+    background: rgba(30, 30, 30, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    animation: fadeIn 0.8s ease;
+    overflow-y: auto;
+    max-height: 90vh;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Logo Section */
+.logo-container {
+    margin-bottom: 1.5rem;
+}
+
+.logo {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary-color);
+    box-shadow: 0 0 25px rgba(144, 58, 224, 0.6);
+    margin-bottom: 0.5rem;
+}
+
+h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.3rem;
+    background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.tagline {
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+/* Form Styles */
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.form-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary-color);
+    font-size: 1rem;
+    z-index: 2;
+}
+
+/* Input Fields */
+input, select {
+    width: 100%;
+    padding: 14px 15px 14px 45px;
+    border-radius: 50px;
+    border: 2px solid #333;
+    background: #222;
+    color: white;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+select {
+    padding-right: 30px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23903ae0' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 12px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(144, 58, 224, 0.6);
+}
+
+.toggle-password {
+    right: 15px;
+    left: auto;
+    cursor: pointer;
+    color: #777;
+    font-size: 1rem;
+}
+
+.toggle-password:hover {
+    color: var(--primary-color);
+}
+
+/* File Upload Styles */
+.file-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+    border: 2px dashed #333;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    margin-top: 1rem;
+}
+
+.file-upload:hover {
+    border-color: var(--primary-color);
+    background: rgba(144, 58, 224, 0.05);
+}
+
+.file-upload label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary-color);
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.file-upload input[type="file"] {
+    display: none;
+}
+
+#image-preview {
+    width: 100%;
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.preview-image {
+    max-width: 120px;
+    max-height: 120px;
+    border-radius: 50%;
+    border: 3px solid var(--primary-color);
+    object-fit: cover;
+    box-shadow: 0 0 20px rgba(144, 58, 224, 0.4);
+}
+
+/* Register Button */
+.register-btn {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.register-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(144, 58, 224, 0.4);
+}
+
+.register-btn:active {
+    transform: translateY(1px);
+}
+
+/* Login Prompt */
+.login-prompt {
+    margin-top: 1.5rem;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.login-prompt a {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.login-prompt a:hover {
+    color: var(--primary-color);
+}
+
+/* Footer */
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    padding: 1rem 0;
+    text-align: center;
+    background: rgba(18, 18, 18, 0.9);
+    backdrop-filter: blur(10px);
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+footer b {
+    color: var(--primary-color);
+    position: relative;
+}
+
+footer b::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--primary-color);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+footer:hover b::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Form Message Styles */
+.form-message {
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    display: none;
+}
+
+.form-message.error {
+    background-color: rgba(255, 107, 107, 0.2);
+    border: 1px solid var(--error-color);
+    color: var(--error-color);
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.form-message.success {
+    background-color: rgba(76, 175, 80, 0.2);
+    border: 1px solid var(--success-color);
+    color: var(--success-color);
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Shake Animation */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+}
+
+.shake {
+    animation: shake 0.5s;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(30, 30, 30, 0.8);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 480px) {
+    .register-container {
+        padding: 1.5rem;
+        margin: 0 15px;
+        max-width: 100%;
+        border-radius: 15px;
+    }
+    
+    .form-message {
+        font-size: 0.85rem;
+        padding: 10px;
+    }
+    
+    input, select {
+        padding: 12px 15px 12px 45px;
+    }
+    
+    .file-upload {
+        padding: 1rem;
+    }
+    
+    .preview-image {
+        max-width: 100px;
+        max-height: 100px;
+    }
+}
+
+/* Animation for Select Dropdown */
+select {
+    transition: all 0.3s ease;
+}
+
+select:hover {
+    background-color: #292929;
+}
+
+/* Enhanced File Upload Hover State */
+.file-upload:hover i {
+    transform: scale(1.1);
+    color: var(--accent-color);
+}
+
+/* Loading Spinner */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.fa-spinner {
+    animation: spin 1s linear infinite;
+}
+
+/* Additional Form Field Styling */
+#id_number::placeholder,
+#reg_number::placeholder {
+    color: #666;
+    font-style: italic;
+}
+
+/* College and Faculty Select Styling */
+#college, #faculty {
+    cursor: pointer;
+}
+
+/* Focus Styles for All Form Elements */
+input:focus, select:focus, .file-upload:focus-within {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.3);
+}
+
+/* Transition for Smooth Hover Effects */
+* {
+    transition: all 0.3s ease;
+}
+
+/* Accessibility Improvements */
+input:required, select:required {
+    border-left: 3px solid var(--primary-color);
+}
+
+/* Dark Mode Toggle (Future Enhancement) */
+.dark-mode-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+/* Print Styles */
+@media print {
+    .register-container {
+        background: white;
+        color: black;
+        box-shadow: none;
+    }
+    
+    .particles, footer {
+        display: none;
+    }
+}
